@@ -2,6 +2,7 @@ import "./globals.css";
 import ThemeToggle from "../components/ThemeToggle";
 import Link from "next/link";
 import { Cpu } from "lucide-react";
+import Script from "next/script";
 
 export const metadata = {
   title: "ToolVerse — Free Online Tools & Utilities",
@@ -28,6 +29,12 @@ export default function RootLayout({
               } catch (_) {}
             `,
           }}
+        />
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6632732217325793"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
         />
       </head>
       <body className="flex flex-col min-h-screen">
