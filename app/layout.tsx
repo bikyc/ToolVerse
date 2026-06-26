@@ -30,14 +30,14 @@ export default function RootLayout({
             `,
           }}
         />
+      </head>
+      <body className="flex flex-col min-h-screen">
         <Script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6632732217325793"
           crossOrigin="anonymous"
           strategy="afterInteractive"
         />
-      </head>
-      <body className="flex flex-col min-h-screen">
         <header className="sticky top-0 z-50 w-full border-b border-slate-200/85 dark:border-slate-800/85 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md transition-all duration-300">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <Link href="/" className="flex items-center gap-2 group">
