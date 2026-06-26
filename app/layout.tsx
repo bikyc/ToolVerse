@@ -7,8 +7,13 @@ import Script from "next/script";
 export const metadata = {
   title: "ToolVerse — Free Online Tools & Utilities",
   description: "Access 250+ free online developer tools, calculators, converters, and daily utilities. Fast, client-side, and no installation required.",
+  verification: {
+    google: "ca-pub-6632732217325793",
+  },
+  other: {
+    "google-adsense-account": "ca-pub-6632732217325793",
+  },
 };
-
 export default function RootLayout({
   children,
 }: {
