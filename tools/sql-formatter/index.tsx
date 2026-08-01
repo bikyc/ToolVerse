@@ -162,15 +162,19 @@ export default function SqlFormatter() {
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
 
-    // Standard SQL Regex matching
-    const keywordsRegex = /\b(SELECT|FROM|WHERE|GROUP BY|ORDER BY|HAVING|LIMIT|OFFSET|INSERT INTO|VALUES|UPDATE|SET|DELETE FROM|LEFT JOIN|RIGHT JOIN|INNER JOIN|CROSS JOIN|JOIN|UNION|AND|OR|ON|USING|CREATE TABLE|ALTER TABLE|DROP TABLE)\b/gi;
-    const stringsRegex = /('[^']*'|"[^"]*")/g;
-    const numbersRegex = /\b(\d+)\b/g;
+    // Match strings, keywords, or numbers in a single pass to prevent nested HTML tag corruptions
+    const combinedRegex = /('[^']*'|"[^"]*"|\b(?:SELECT|FROM|WHERE|GROUP\s+BY|ORDER\s+BY|HAVING|LIMIT|OFFSET|INSERT\s+INTO|VALUES|UPDATE|SET|DELETE\s+FROM|LEFT\s+JOIN|RIGHT\s+JOIN|INNER\s+JOIN|CROSS\s+JOIN|JOIN|UNION|AND|OR|ON|USING|CREATE\s+TABLE|ALTER\s+TABLE|DROP\s+TABLE)\b|\b\d+\b)/gi;
 
-    return escaped
-      .replace(stringsRegex, '<span class="text-emerald-600 dark:text-emerald-450">$1</span>')
-      .replace(keywordsRegex, (match) => `<span class="text-indigo-650 dark:text-brand-400 font-bold">${match}</span>`)
-      .replace(numbersRegex, '<span class="text-amber-600 dark:text-amber-400">$1</span>');
+    return escaped.replace(combinedRegex, (match) => {
+      if (match.startsWith("'") || match.startsWith('"')) {
+        return `<span class="text-emerald-600 dark:text-emerald-450">${match}</span>`;
+      }
+      if (/^\d+$/.test(match)) {
+        return `<span class="text-amber-600 dark:text-amber-400">${match}</span>`;
+      }
+      // Otherwise it is an SQL keyword
+      return `<span class="text-indigo-600 dark:text-brand-400 font-bold">${match}</span>`;
+    });
   };
 
   return (
