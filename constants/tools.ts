@@ -104,5 +104,86 @@ export const ALL_TOOLS: Tool[] = [
     isPopular: true,
     isNew: true,
     relatedTools: ["json-formatter", "uuid-generator"]
+  },
+  {
+    slug: "json-validator",
+    name: "JSON Validator",
+    description: "Validate JSON syntax, identify errors with line numbers, and verify standard compliance.",
+    category: "developer",
+    tags: ["json", "validator", "linter", "syntax check", "developer"],
+    icon: "ShieldAlert",
+    isNew: true,
+    relatedTools: ["json-formatter", "json-repair"]
+  },
+  {
+    slug: "jwt-decoder",
+    name: "JWT Decoder",
+    description: "Decode JSON Web Tokens (JWT) headers and payloads instantly client-side.",
+    category: "developer",
+    tags: ["jwt", "decoder", "token", "auth", "developer"],
+    icon: "KeyRound",
+    isNew: true,
+    relatedTools: ["base64-decoder", "json-formatter"]
+  },
+  {
+    slug: "regex-tester",
+    name: "Regex Tester",
+    description: "Test regular expressions in real-time with full match highlighting and groups.",
+    category: "developer",
+    tags: ["regex", "regexp", "regular expression", "tester", "pattern", "developer"],
+    icon: "Binary",
+    isNew: true,
+    relatedTools: ["json-formatter", "uuid-generator"]
+  },
+  {
+    slug: "color-picker",
+    name: "Color Picker",
+    description: "Select, adjust, and convert colors between HEX, RGB, HSL, and CMYK formats.",
+    category: "developer",
+    tags: ["color", "picker", "hex", "rgb", "hsl", "cmyk", "palette", "developer"],
+    icon: "Palette",
+    isNew: true,
+    relatedTools: ["url-encoder"]
+  },
+  {
+    slug: "sql-formatter",
+    name: "SQL Formatter",
+    description: "Beautify, indent, and format SQL queries with customizable casing options.",
+    category: "developer",
+    tags: ["sql", "formatter", "query", "beautifier", "developer"],
+    icon: "Database",
+    isNew: true,
+    relatedTools: ["json-formatter", "xml-formatter"]
+  },
+  {
+    slug: "xml-formatter",
+    name: "XML Formatter",
+    description: "Format, beautify, and minify XML markup with proper tag indentation.",
+    category: "developer",
+    tags: ["xml", "formatter", "beautifier", "pretty print", "developer"],
+    icon: "FileCode2",
+    isNew: true,
+    relatedTools: ["json-formatter", "sql-formatter", "yaml-formatter"]
+  },
+  {
+    slug: "yaml-formatter",
+    name: "YAML Formatter",
+    description: "Format, validate, and convert YAML documents to standard formats.",
+    category: "developer",
+    tags: ["yaml", "formatter", "linter", "json to yaml", "developer"],
+    icon: "FileJson2",
+    isNew: true,
+    relatedTools: ["json-formatter", "xml-formatter"]
+  },
+  {
+    slug: "json-repair",
+    name: "JSON Repair",
+    description: "Automatically repair and convert corrupted or malformed JSON into valid JSON.",
+    category: "developer",
+    tags: ["json", "repair", "fix", "convert", "json fixer", "developer"],
+    icon: "Wrench",
+    isNew: true,
+    isPopular: true,
+    relatedTools: ["json-formatter", "json-validator"]
   }
 ];

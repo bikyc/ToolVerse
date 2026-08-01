@@ -9,6 +9,14 @@ import UrlDecoder from "./url-decoder";
 import HashGenerator from "./hash-generator";
 import MarkdownPreview from "./markdown-preview";
 import TimestampConverter from "./timestamp-converter";
+import JsonValidator from "./json-validator";
+import JwtDecoder from "./jwt-decoder";
+import RegexTester from "./regex-tester";
+import ColorPicker from "./color-picker";
+import SqlFormatter from "./sql-formatter";
+import XmlFormatter from "./xml-formatter";
+import YamlFormatter from "./yaml-formatter";
+import JsonRepair from "./json-repair";
 
 export interface ToolRegistryItem {
   component: React.ComponentType;
@@ -200,6 +208,142 @@ export const TOOL_REGISTRY: Record<string, ToolRegistryItem> = {
         "Input a Unix epoch timestamp (seconds or milliseconds) to view the human date.",
         "Or, select a human date to generate the corresponding Unix timestamp.",
         "Convert to local time or UTC timezone easily."
+      ]
+    }
+  },
+  "json-validator": {
+    component: JsonValidator,
+    title: "JSON Validator Online — Validate JSON Syntax | ToolVerse",
+    description: "Validate your JSON data against standard JSON rules. Highlights errors with exact line and column numbers.",
+    keywords: ["json validator", "validate json online", "json linter", "json parser check"],
+    faq: [
+      { q: "Why should I use a JSON validator?", a: "A validator tests if your JSON is syntactically correct, helping you locate missing commas, unescaped characters, or unmatched quotes that cause parsing crashes." }
+    ],
+    guide: {
+      title: "How to validate JSON",
+      steps: [
+        "Paste your JSON content into the validator text area.",
+        "The validator runs immediately. If it's valid, a success confirmation and a structural tree view will load.",
+        "If there are errors, they will be highlighted with the line number and exact character description."
+      ]
+    }
+  },
+  "jwt-decoder": {
+    component: JwtDecoder,
+    title: "JWT Decoder Online — Decode JSON Web Tokens | ToolVerse",
+    description: "Decode JWT header, payload, and signature locally. Extract claims, metadata, and token expiration information in real-time.",
+    keywords: ["jwt decoder", "decode jwt online", "json web token", "jwt parser"],
+    faq: [
+      { q: "Is it secure to decode JWTs here?", a: "Absolutely. Decodes are performed using standard client-side base64 decoding. No token data ever leaves your device." }
+    ],
+    guide: {
+      title: "How to decode a JSON Web Token",
+      steps: [
+        "Paste your encoded JWT string (header.payload.signature) into the input box.",
+        "The tool will instantly parse and color-code the header, payload, and cryptographic details.",
+        "View the expiration time, issuer, and user details in readable JSON format."
+      ]
+    }
+  },
+  "regex-tester": {
+    component: RegexTester,
+    title: "Regex Tester Online — Real-Time Regular Expressions | ToolVerse",
+    description: "Test your regular expressions in real-time with syntax and match highlighting, capture groups, and flag selection.",
+    keywords: ["regex tester", "regex evaluator", "regular expression checker", "regex helper"],
+    faq: [
+      { q: "How do I use flags in the tester?", a: "You can toggle flags like 'g' (global), 'i' (case-insensitive), or 'm' (multiline) using the selector switches to control match behavior." }
+    ],
+    guide: {
+      title: "How to test regular expressions",
+      steps: [
+        "Enter your regex pattern in the Pattern field.",
+        "Type or paste your test text in the Subject area.",
+        "Tweak flags and watch the highlights and count of match results update instantly."
+      ]
+    }
+  },
+  "color-picker": {
+    component: ColorPicker,
+    title: "Color Picker & Converter — Hex, RGB, HSL | ToolVerse",
+    description: "Visually select colors and convert instantly between HEX, RGB, HSL, and CMYK formats. Generate beautiful custom palettes.",
+    keywords: ["color picker", "color converter", "hex to rgb", "rgb to hsl", "palette generator"],
+    faq: [
+      { q: "Which formats are supported?", a: "We support HEX, RGB (Red, Green, Blue), HSL (Hue, Saturation, Lightness), and CMYK (Cyan, Magenta, Yellow, Key/Black)." }
+    ],
+    guide: {
+      title: "How to pick and convert colors",
+      steps: [
+        "Click the color picker canvas or insert a custom HEX/RGB value.",
+        "Adjust colors using the sliders or select a generated palette option.",
+        "Copy your preferred format directly using the copy button."
+      ]
+    }
+  },
+  "sql-formatter": {
+    component: SqlFormatter,
+    title: "SQL Formatter Online — Prettify SQL Queries | ToolVerse",
+    description: "Prettify, format, and align SQL queries online. Standardize SQL statements with custom tab indentation and keywords casing.",
+    keywords: ["sql formatter", "format sql online", "prettify sql query", "sql beautifier"],
+    faq: [
+      { q: "Will this validate my SQL syntax?", a: "This tool focuses on visual alignment, casing, and indentation, but it does not execute queries or validate schema-level rules." }
+    ],
+    guide: {
+      title: "How to beautify SQL statements",
+      steps: [
+        "Paste your minified or unorganized SQL code in the input area.",
+        "Choose keyword capitalization preferences (UPPERCASE or lowercase).",
+        "Copy the formatted output with indentation applied."
+      ]
+    }
+  },
+  "xml-formatter": {
+    component: XmlFormatter,
+    title: "XML Formatter Online — Pretty Print XML | ToolVerse",
+    description: "Format, beautify, and minify XML structures. Clean tag indentation, custom indent sizing, and real-time syntax checking.",
+    keywords: ["xml formatter", "beautify xml online", "xml pretty print", "minify xml"],
+    faq: [
+      { q: "Can this minify XML?", a: "Yes. Use the Minify toggle to strip whitespaces, comments, and empty lines to reduce payload sizes." }
+    ],
+    guide: {
+      title: "How to format XML online",
+      steps: [
+        "Paste your XML string into the editor.",
+        "Set the indentation preferences to apply.",
+        "Copy the clean formatted XML code."
+      ]
+    }
+  },
+  "yaml-formatter": {
+    component: YamlFormatter,
+    title: "YAML Formatter Online — Format & Align YAML | ToolVerse",
+    description: "Validate, align, and format YAML documents. Support for clean spacing indentation and JSON serialization check.",
+    keywords: ["yaml formatter", "yaml validator", "format yaml online", "yaml linter"],
+    faq: [
+      { q: "Why is indentation critical in YAML?", a: "YAML uses white space and indentation (usually 2 spaces) to structure data hierarchy instead of braces. Incorrect indentation will cause parse errors." }
+    ],
+    guide: {
+      title: "How to format and validate YAML",
+      steps: [
+        "Paste your YAML document into the formatter.",
+        "Check for alignment warnings or parsing errors.",
+        "Use formatting adjustments to output valid, pretty YAML."
+      ]
+    }
+  },
+  "json-repair": {
+    component: JsonRepair,
+    title: "JSON Repair Online — Fix Malformed JSON | ToolVerse",
+    description: "Automatically repair and convert corrupted or deformed JSON. Fixes missing quotes, curly braces, unquoted keys, and trailing commas instantly.",
+    keywords: ["json repair", "json fixer", "fix invalid json online", "json converter"],
+    faq: [
+      { q: "What types of JSON issues can be repaired?", a: "This tool repairs missing closing brackets/braces, single quotes converted to double quotes, unquoted keys, trailing commas, non-standard JavaScript objects, and unescaped characters." }
+    ],
+    guide: {
+      title: "How to repair corrupted JSON online",
+      steps: [
+        "Paste your invalid or malformed JSON into the input box.",
+        "Click the Repair button to trigger automated lint fixing.",
+        "Copy the resulting valid, formatted JSON code."
       ]
     }
   }
