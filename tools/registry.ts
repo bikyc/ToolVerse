@@ -17,6 +17,11 @@ import SqlFormatter from "./sql-formatter";
 import XmlFormatter from "./xml-formatter";
 import YamlFormatter from "./yaml-formatter";
 import JsonRepair from "./json-repair";
+import ImageCompressor from "./image-compressor";
+import ImageEditor from "./image-editor";
+import ImageConverter from "./image-converter";
+import BlurImage from "./blur-image";
+import CompressPng from "./compress-png";
 
 export interface ToolRegistryItem {
   component: React.ComponentType;
@@ -344,6 +349,96 @@ export const TOOL_REGISTRY: Record<string, ToolRegistryItem> = {
         "Paste your invalid or malformed JSON into the input box.",
         "Click the Repair button to trigger automated lint fixing.",
         "Copy the resulting valid, formatted JSON code."
+      ]
+    }
+  },
+  "image-compressor": {
+    component: ImageCompressor,
+    title: "Image Compressor Online — Compress Images Client-Side | ToolVerse",
+    description: "Compress JPG, PNG, and WebP images directly in your browser without uploading to any server. Fast, free, and 100% private.",
+    keywords: ["image compressor", "compress image online", "reduce image size", "optimize images"],
+    faq: [
+      { q: "Are my images uploaded to a server?", a: "No. All image compression runs 100% locally in your browser using the HTML5 Canvas API." },
+      { q: "Which format gives the smallest file size?", a: "WebP typically produces the smallest file size with great visual quality, followed by JPEG." }
+    ],
+    guide: {
+      title: "How to compress an image online",
+      steps: [
+        "Drop or select an image file from your device.",
+        "Adjust the quality slider and optionally choose an output format or max width.",
+        "Compare the original and compressed sizes, then click Download."
+      ]
+    }
+  },
+  "image-editor": {
+    component: ImageEditor,
+    title: "Image Editor Online — Rotate, Flip, Crop & Resize | ToolVerse",
+    description: "Rotate, flip, crop, and resize images in one unified client-side editor. No uploads, 100% private and instant.",
+    keywords: ["image editor", "resize image", "crop image", "rotate image", "flip image"],
+    faq: [
+      { q: "Can I combine crop, resize, rotate, and flip on one image?", a: "Yes. You can switch between the Rotate/Flip, Crop, and Resize tabs on the same uploaded image and download the final combined result." },
+      { q: "Are my images uploaded to a server?", a: "No. Everything runs 100% locally in your browser using HTML5 Canvas." }
+    ],
+    guide: {
+      title: "How to edit an image online",
+      steps: [
+        "Drop or select an image file from your device.",
+        "Use the Rotate/Flip, Crop, and Resize tabs to adjust your image.",
+        "Choose your preferred output format and click Download Edited Image."
+      ]
+    }
+  },
+  "image-converter": {
+    component: ImageConverter,
+    title: "Image Converter Online — Convert PNG, JPG, WebP | ToolVerse",
+    description: "Convert images between PNG, JPEG, and WebP formats instantly in your browser with quality and background fill controls.",
+    keywords: ["image converter", "png to jpg", "jpg to webp", "webp to png", "convert image"],
+    faq: [
+      { q: "What happens to transparency when converting PNG to JPG?", a: "JPEG does not support transparency, so you can choose a background fill color (default white) for transparent areas." },
+      { q: "Why convert images to WebP?", a: "WebP offers superior lossless and lossy compression for the web, making pages load faster." }
+    ],
+    guide: {
+      title: "How to convert an image format",
+      steps: [
+        "Drop or select any PNG, JPG, WebP, GIF, or SVG image.",
+        "Select your target format (PNG, JPEG, or WebP) and adjust quality if needed.",
+        "Click Download Converted Image to save the result."
+      ]
+    }
+  },
+  "blur-image": {
+    component: BlurImage,
+    title: "Blur Image Online — Add Gaussian Blur to Photos | ToolVerse",
+    description: "Add smooth, adjustable Gaussian blur to any image directly in your browser. Ideal for obscuring backgrounds or sensitive details.",
+    keywords: ["blur image", "blur photo online", "gaussian blur", "image blur tool"],
+    faq: [
+      { q: "How strong can I make the blur?", a: "You can adjust the blur radius smoothly from 0px up to 40px." },
+      { q: "Is it safe for sensitive photos?", a: "Yes, your photo never leaves your device because blurring happens locally on HTML5 Canvas." }
+    ],
+    guide: {
+      title: "How to blur an image online",
+      steps: [
+        "Upload the image you want to blur.",
+        "Move the Blur Intensity slider or click a quick preset (2px–24px).",
+        "Download the blurred image in PNG, JPG, or WebP."
+      ]
+    }
+  },
+  "compress-png": {
+    component: CompressPng,
+    title: "Compress PNG Online — Reduce PNG Size With Transparency | ToolVerse",
+    description: "Compress PNG images locally in your browser using color precision optimization and resolution scaling while keeping transparency.",
+    keywords: ["compress png", "png compressor", "reduce png size", "optimize png"],
+    faq: [
+      { q: "Does Compress PNG preserve transparency?", a: "Yes, the alpha channel is preserved intact during compression." },
+      { q: "How does PNG compression reduce file size?", a: "Lowering color precision per channel reduces entropy so the PNG deflate encoder compresses pixels much more tightly." }
+    ],
+    guide: {
+      title: "How to compress a PNG image",
+      steps: [
+        "Drop or select a PNG file.",
+        "Adjust Color Precision and optionally Resolution Scale.",
+        "Inspect the space saved and click Download Compressed PNG."
       ]
     }
   }

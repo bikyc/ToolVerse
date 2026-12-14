@@ -185,5 +185,58 @@ export const ALL_TOOLS: Tool[] = [
     isNew: true,
     isPopular: true,
     relatedTools: ["json-formatter", "json-validator"]
+  },
+  {
+    slug: "image-compressor",
+    name: "Image Compressor",
+    description: "Compress JPG, PNG, and WebP images client-side to reduce file size without losing visual quality.",
+    category: "image",
+    tags: ["image", "compress", "compressor", "compress jpg", "reduce size", "optimize", "webp", "jpg"],
+    icon: "Minimize2",
+    isPopular: true,
+    isNew: true,
+    relatedTools: ["compress-png", "image-editor", "image-converter"]
+  },
+  {
+    slug: "image-editor",
+    name: "Image Editor",
+    description: "Rotate, flip, crop, and resize images all in one place directly in your browser.",
+    category: "image",
+    tags: ["image", "editor", "resize", "crop", "rotate", "flip", "mirror", "transform"],
+    icon: "Sliders",
+    isPopular: true,
+    isNew: true,
+    relatedTools: ["image-compressor", "image-converter", "blur-image"]
+  },
+  {
+    slug: "image-converter",
+    name: "Image Converter",
+    description: "Convert images between PNG, JPG, and WebP formats instantly with quality and background controls.",
+    category: "image",
+    tags: ["image", "convert", "converter", "png to jpg", "jpg to webp", "format"],
+    icon: "RefreshCw",
+    isPopular: true,
+    isNew: true,
+    relatedTools: ["image-compressor", "compress-png", "image-editor"]
+  },
+  {
+    slug: "blur-image",
+    name: "Blur Image",
+    description: "Apply smooth adjustable Gaussian blur to any image locally in your browser.",
+    category: "image",
+    tags: ["image", "blur", "gaussian blur", "censor", "privacy", "filter"],
+    icon: "Droplets",
+    isNew: true,
+    relatedTools: ["image-editor", "image-compressor", "image-converter"]
+  },
+  {
+    slug: "compress-png",
+    name: "Compress PNG",
+    description: "Reduce PNG file size using color quantization and scaling while preserving transparency.",
+    category: "image",
+    tags: ["png", "compress png", "optimize png", "transparent", "image"],
+    icon: "FileImage",
+    isNew: true,
+    relatedTools: ["image-compressor", "image-converter", "image-editor"]
   }
 ];

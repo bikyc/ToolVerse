@@ -26,18 +26,14 @@ All tools live at `/tool/[tool-slug]`
 | xml-formatter | XML Formatter |
 | yaml-formatter | YAML Formatter |
 
-## Image Tools (9)
+## Image Tools (5)
 | Slug | Tool Name |
 |------|-----------|
-| image-compressor | Image Compressor |
-| image-resizer | Image Resizer |
-| image-cropper | Image Cropper |
+| image-compressor | Image Compressor (JPG, PNG, WebP) |
+| image-editor | Image Editor (Rotate, Flip, Crop & Resize) |
 | image-converter | Image Converter |
 | blur-image | Blur Image |
-| rotate-image | Rotate Image |
-| flip-image | Flip Image |
 | compress-png | Compress PNG |
-| compress-jpg | Compress JPG |
 
 ## PDF Tools (9)
 | Slug | Tool Name |

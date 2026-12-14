@@ -19,7 +19,12 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   FileText: Icons.FileText,
   DollarSign: Icons.DollarSign,
   Heart: Icons.Heart,
-  Wrench: Icons.Wrench
+  Wrench: Icons.Wrench,
+  Minimize2: Icons.Minimize2,
+  Sliders: Icons.Sliders,
+  RefreshCw: Icons.RefreshCw,
+  Droplets: Icons.Droplets,
+  FileImage: Icons.FileImage
 };
 
 interface ToolCardProps {

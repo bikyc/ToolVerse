@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { TOOL_REGISTRY } from "../../../tools/registry";
 import { ALL_TOOLS } from "../../../constants/tools";
+import { CATEGORIES } from "../../../constants/categories";
 import Breadcrumb from "../../../components/Breadcrumb";
 import AdSlot from "../../../components/AdSlot";
 import FAQAccordion from "../../../components/FAQAccordion";
@@ -59,6 +60,13 @@ export default function ToolPage({ params }: ToolPageProps) {
   }
 
   const ToolComponent = toolItem.component;
+  const category = CATEGORIES.find((c) => c.slug === toolMeta.category);
+  const categoryName = category ? category.name : "Tools";
+  const categoryHref = category ? `/category/${category.slug}` : "/";
+  const appCategory =
+    toolMeta.category === "image"
+      ? "MultimediaApplication"
+      : "DeveloperApplication";
 
   // Retrieve related tools
   const relatedSlugs = toolMeta.relatedTools || [];
@@ -73,7 +81,7 @@ export default function ToolPage({ params }: ToolPageProps) {
         "@id": `https://toolverse.app/tool/${slug}#webapp`,
         "name": toolMeta.name,
         "url": `https://toolverse.app/tool/${slug}`,
-        "applicationCategory": "DeveloperApplication",
+        "applicationCategory": appCategory,
         "operatingSystem": "Web",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
         "offers": {
@@ -95,8 +103,8 @@ export default function ToolPage({ params }: ToolPageProps) {
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Developer Tools",
-            "item": "https://toolverse.app/category/developer"
+            "name": categoryName,
+            "item": `https://toolverse.app${categoryHref}`
           },
           {
             "@type": "ListItem",
@@ -121,15 +129,15 @@ export default function ToolPage({ params }: ToolPageProps) {
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
-            { label: "Developer Tools", href: "/category/developer" },
+            { label: categoryName, href: categoryHref },
             { label: toolMeta.name }
           ]}
         />
         <Link
-          href="/category/developer"
+          href={categoryHref}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
         >
-          <ArrowLeft className="w-3.5 h-3.5" /> Back to Developer Tools
+          <ArrowLeft className="w-3.5 h-3.5" /> Back to {categoryName}
         </Link>
       </div>
 

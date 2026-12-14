@@ -15,7 +15,7 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="text-center max-w-3xl mx-auto space-y-6 pt-8 pb-4">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950/40 border border-brand-200/50 dark:border-brand-900/50 text-xs font-semibold text-brand-700 dark:text-brand-400 select-none animate-pulse">
-          <Sparkles className="w-3.5 h-3.5" /> 100% Free & Browser-Side Utilities
+          100% Free & Browser-Side Utilities
         </div>
         <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           Your Ultimate Hub for{" "}
